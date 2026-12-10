@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Setup instructions, exercises, and prompts for the ICERM workshop on AI and mathematics visualization.">
+<title>AI and Mathematics Visualization | ICERM Workshop</title>
+<link rel="stylesheet" href="style.css">
+<script src="workshop.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="masthead"><div class="wrap">
+  <a class="wordmark" href="./">ICERM workshop</a>
+  <nav aria-label="Workshop sections">
+    <a href="#setup">Setup</a><a href="#exercise">Exercise</a><a href="#prompts">Prompts</a><a href="#handoff">Handoff</a><a href="#testing">Testing</a><a href="#publish">Publishing</a>
+  </nav>
+</div></header>
+<main id="main" class="wrap">
+  <header class="intro">
+    <h1>AI and Mathematics Visualization</h1>
+    <p class="session">Real-time walk through of the entire process of app-building with AI assistance</p>
+    <p>In this 90-minute lab, we’ll work through a polyhedral unfolding example and then spend time building and testing your own visualizations.</p>
+    <div class="actions"><a class="primary" href="#setup">Prepare for the workshop</a><a href="output/pdf/workshop-flyer.pdf">Printable flyer (PDF)</a></div>
+  </header>
+  <section id="setup">
+    <h2>Before the workshop</h2>
+    <ol>
+      <li>Bring a laptop and choose one AI tool below. Sign in and try asking it to create a small HTML file.</li>
+      <li>Create a <a href="https://github.com/signup">GitHub account</a> if you want to publish your work. Install GitHub Desktop if you plan to work with local commits.</li>
+      <li>Bring a visualization idea from your teaching or research. Think of one thing a user could change, what they should see in response, and one simple case you can verify by hand. You can also pick a <a href="#prompts">starter prompt</a> during the lab.</li>
+    </ol>
+    <h3>Choose an AI tool</h3>
+    <p>Use browser chat if you’d like to copy or download an HTML file and open it yourself. If you want the AI to edit files directly, install a coding agent, sign in, and open a folder you’ve made for the workshop.</p>
+    <div class="grid tools">
+      <article>
+        <h4>Google Gemini</h4>
+        <p><a href="https://gemini.google.com/">Gemini chat</a> is available free with a Google account. To edit local files, use <a href="https://antigravity.google/download">Google Antigravity</a> on Mac or Windows. Its Individual plan includes a limited agent quota.</p>
+        <p class="small"><a href="https://gemini.google.com/advanced">Gemini plans</a> · <a href="https://antigravity.google/pricing/">Antigravity plans</a></p>
+      </article>
+      <article>
+        <h4>ChatGPT</h4>
+        <p>Use <a href="https://chatgpt.com/">ChatGPT in your browser</a> or install the <a href="https://chatgpt.com/download/">desktop app</a> on Mac or Windows and select Codex for local coding. ChatGPT Free includes Codex with usage limits.</p>
+        <p class="small"><a href="https://help.openai.com/en/articles/11369540-using-codex-with-your-chatgpt-plan">Codex plan details</a></p>
+      </article>
+      <article>
+        <h4>Claude</h4>
+        <p>Claude Free includes <a href="https://claude.ai/">browser chat</a> and the <a href="https://claude.com/download">Claude desktop app</a> for Mac and Windows. Use either for the manual file workflow. Claude Code is included with paid plans such as Pro.</p>
+        <p class="small"><a href="https://claude.com/pricing">Claude plans</a> · <a href="https://code.claude.com/docs/en/quickstart">Claude Code setup</a></p>
+      </article>
+    </div>
+    <p class="small">Free-plan details checked December 9, 2026. If access is limited on your account or computer, try another browser chat and bring your saved files with you.</p>
+    <h3>Git and GitHub Desktop</h3>
+    <p>Git records changes to your files. GitHub stores a copy online, and GitHub Desktop lets you review and commit changes from your computer. For the browser upload route, you can skip these installations.</p>
+    <div class="grid platforms">
+      <article>
+        <h4>macOS</h4>
+        <p>Download <a href="https://desktop.github.com/download/">GitHub Desktop</a> for your Mac, unzip it if needed, and open it. Sign into GitHub when prompted.</p>
+        <p>If you also want Git in Terminal, run <code>git --version</code>. If macOS prompts you to install Apple’s command line tools, follow the prompt, or run <code>xcode-select --install</code>. Then check the version again. See <a href="https://git-scm.com/install/mac">Git for macOS</a>.</p>
+      </article>
+      <article>
+        <h4>Windows</h4>
+        <p>Download <a href="https://desktop.github.com/download/">GitHub Desktop</a> for Windows, run the installer, and sign into GitHub.</p>
+        <p>If you also want Git from the command line, install <a href="https://git-scm.com/install/windows">Git for Windows</a>. Open a new PowerShell or Git Bash window and run <code>git --version</code>.</p>
+      </article>
+    </div>
+    <p class="small"><a href="https://docs.github.com/en/desktop/installing-and-authenticating-to-github-desktop/installing-github-desktop">GitHub Desktop installation and system requirements</a></p>
+  </section>
+  <section id="exercise">
+    <h2>First exercise</h2>
+    <p>Put <em>n</em> equally spaced points around a circle and draw a chord from each point <em>i</em> to <em>ki</em> mod <em>n</em>. Try setting the multiplier to 0, 1, or 2. What do you expect to see in each case?</p>
+    <div class="demo">
+      <canvas id="circle" width="360" height="360" role="img" aria-label="Modular multiplication circle. Each point i is joined to k times i modulo n."></canvas>
+      <div class="controls">
+        <label for="points">Points, <i>n</i> <output id="points-value" for="points">80</output></label>
+        <input type="range" id="points" min="3" max="160" value="80" disabled>
+        <label for="factor">Multiplier, <i>k</i> <output id="factor-value" for="factor">2</output></label>
+        <input type="range" id="factor" min="0" max="30" value="2" disabled>
+        <button type="button" id="reset" disabled>Reset</button>
+        <noscript><p>JavaScript is required for this interactive diagram.</p></noscript>
+      </div>
+    </div>
+    <p>Try building your own version using the modular multiplication prompt below. In chat, ask for a single file and save it as <code>index.html</code> in a new folder. In a coding agent, open that folder first and ask it to create the file there. Open the saved file in a browser, then make one change and reload the page.</p>
+    <p>On Mac, use a code editor or switch TextEdit to plain text before saving. On Windows, use a code editor or choose <strong>All files</strong> when saving in Notepad. Check that the filename ends in <code>.html</code>.</p>
+  </section>
+  <section id="prompts">
+    <h2>Visualization starter prompts</h2>
+    <p>Choose a prompt, adapt it to your audience, and append the <a href="#project-context">project context prompt</a>. Build the smallest version that lets you test the underlying mathematics.</p>
+    <details class="prompt"><summary>Modular multiplication</summary>
+      <pre tabindex="0">Build a single-page explorer that places n points, labeled from 0 to n−1, around a circle and joins i to k·i mod n. Add integer sliders for n and k, and show the mapping for small n. Check n = 5, k = 2 against the endpoints 0, 2, 4, 1, 3. Start without animation.</pre>
+      <button hidden type="button" class="copy">Copy prompt</button><span class="copy-status" role="status"></span>
+    </details>
+    <details class="prompt"><summary>Voronoi diagrams</summary>
+      <pre tabindex="0">Build a 2D Voronoi explorer for a rectangular region. Let users add, move, and remove sites. Start with two sites and check that their boundary matches the perpendicular bisector. Once that works, add a Delaunay overlay and explain how duplicate points and ties are handled.</pre>
+      <button hidden type="button" class="copy">Copy prompt</button><span class="copy-status" role="status"></span>
+    </details>
+    <details class="prompt"><summary>Complex functions</summary>
+      <pre tabindex="0">Build linked input and output plots for the complex function w = z². Let users drag a point and map a small grid or circle. Label both axes, keep equal scales, and verify that 1 + i maps to 2i. Add other functions after the first mapping works.</pre>
+      <button hidden type="button" class="copy">Copy prompt</button><span class="copy-status" role="status"></span>
+    </details>
+    <details class="prompt"><summary>Hyperbolic geometry</summary>
+      <pre tabindex="0">Build a Poincaré disk explorer. Let users place two interior points and draw the geodesic through them. Verify that points lying on a diameter are joined by a straight segment and that other geodesics meet the boundary orthogonally. Add triangles and angle measurements next.</pre>
+      <button hidden type="button" class="copy">Copy prompt</button><span class="copy-status" role="status"></span>
+    </details>
+    <details class="prompt"><summary>Graph coloring</summary>
+      <pre tabindex="0">Build a small graph editor with vertex coloring. Check whether adjacent vertices share a color. Add an exact chromatic-number calculation for small graphs and verify it on a triangle and a four-cycle. As an extension, visualize the Mycielski construction.</pre>
+      <button hidden type="button" class="copy">Copy prompt</button><span class="copy-status" role="status"></span>
+    </details>
+    <details class="prompt"><summary>Dynamical systems</summary>
+      <pre tabindex="0">Build an interactive phase portrait for the planar harmonic oscillator x′ = y, y′ = −x. Let users choose an initial point and see the trajectory. Check whether x² + y² stays approximately constant and report numerical drift. Add a second system once this works.</pre>
+      <button hidden type="button" class="copy">Copy prompt</button><span class="copy-status" role="status"></span>
+    </details>
+    <details class="prompt"><summary>Circle packing</summary>
+      <pre tabindex="0">Build a circle-packing explorer for a small fixed triangulation of a disk. Draw one circle per vertex and aim for tangency along edges. Show angle-sum errors at interior vertices and tangency residuals. Start with a symmetric wheel whose expected packing can be checked by hand.</pre>
+      <button hidden type="button" class="copy">Copy prompt</button><span class="copy-status" role="status"></span>
+    </details>
+    <details class="prompt"><summary>Polyhedral unfolding (original workshop prompt)</summary>
+      <pre tabindex="0">I want to build an app visualizing different unfolding methods for polyhedral unfoldings (nets). I want to be able to select from a list of polyhedra. I want to be able to select different methods of generating the cut-tree or keep-tree (a cut-tree is a spanning graph of the edges that defines the faces and edges of the net, a keep-tree is the dual spanning tree on the dual graph of the polyhedron that tells which edges are hinges). There's a thesis by Wolfram Schlickenrieder with a bunch of different methods for coming up with these trees. I'd like BFS, DFS, and steepest-edge. I want to have a 3D view that allows me to play the unfolding as an animation (with a slider for me to drag for the animation as well). I want to have a 2D view of the unfolded net and export it as an image file. Also, include a feature to highlight overlapping panels in the 2D layout if they exist. The 3D visualization should have a tracball style camera input. This should be a self-contained webpage that is entirely HTML/JS/CSS using Vanilla JavaScript and WebGL for rendering. Three.js is fine as well, if it helps. I am going to host this on a github io page. 
+
+Ask me anything that needs to be hammered out before we get to work.</pre>
+      <button hidden type="button" class="copy">Copy prompt</button><span class="copy-status" role="status"></span>
+    </details>
+    <details class="prompt"><summary>Template for your own idea</summary>
+      <pre tabindex="0">I want to build an interactive mathematical visualization of [mathematical concept].
+
+The intended audience is [students, researchers, general public, or myself].
+
+The mathematical phenomenon I want the application to help users understand or explore is [description].
+
+I would like users to be able to manipulate [parameters or mathematical objects] and observe [results].
+
+The visualization should be mathematically accurate, aesthetically pleasing, and easy to use.
+
+Build it as a standalone HTML, CSS, and JavaScript application that can be hosted on GitHub Pages without a backend or complicated build process. Use existing JavaScript libraries where appropriate.
+
+Before writing code:
+
+1. Ask me any important clarifying questions.
+2. Suggest features or visualization techniques I may not have considered.
+3. Explain the mathematical algorithms you intend to implement.
+4. Identify potential mathematical or numerical correctness issues.
+
+Start with a minimal working application that we can test and extend together.</pre>
+      <button hidden type="button" class="copy">Copy prompt</button><span class="copy-status" role="status"></span>
+    </details>
+  </section>
+  <section id="handoff">
+    <h2>Project context and handoff</h2>
+    <p>Keep a <code>PROJECT.md</code> beside your code. Save it with each working checkpoint so a colleague or a fresh AI session can pick up the project from the files. If you’re using chat, download the updated Markdown each time.</p>
+    <details class="prompt" id="project-context"><summary>Start or update PROJECT.md</summary>
+      <pre tabindex="0">Throughout development, maintain a `PROJECT.md` file in the root of the project that serves as persistent project context. It should contain:
+
+- The project's goals and requirements.
+- Mathematical definitions, algorithms, assumptions, and relevant references.
+- Architectural and implementation decisions, including the reasons for non-obvious choices.
+- An overview of the code organization.
+- A development plan with completed and outstanding tasks.
+- Known bugs, limitations, and unresolved questions.
+- Mathematical correctness criteria and testing procedures.
+- Instructions for running, testing, and deploying the application.
+
+Keep this document up to date as development progresses, particularly after completing significant tasks or making architectural decisions. Record what has actually been implemented and tested, distinguishing it from planned work.
+
+The goal is that another AI coding agent, starting with a completely fresh context and no access to this conversation, should be able to read `PROJECT.md`, inspect the existing source code, and seamlessly continue development.
+
+Treat this file as living documentation rather than a chronological conversation log. Keep it concise, accurate, and useful.</pre>
+      <button hidden type="button" class="copy">Copy prompt</button><span class="copy-status" role="status"></span>
+    </details>
+    <details class="prompt"><summary>Resume in a fresh AI session</summary>
+      <pre tabindex="0">Read `PROJECT.md` and inspect the existing source code to understand this project.
+
+Verify that the documented project status matches the actual implementation. Familiarize yourself with the mathematical algorithms, architectural decisions, testing procedures, and outstanding tasks.
+
+Summarize your understanding of the project, identify any discrepancies or concerns, and recommend the next development step. Do not modify anything until we agree on how to proceed.
+
+Continue maintaining `PROJECT.md` as we work.</pre>
+      <button hidden type="button" class="copy">Copy prompt</button><span class="copy-status" role="status"></span>
+    </details>
+    <p>When switching tools, open the same project folder or attach <code>PROJECT.md</code> and the current source files to the new chat. Ask it to check the file against the code before making changes.</p>
+  </section>
+  <section id="testing">
+    <h2>Testing and debugging</h2>
+    <ol>
+      <li><strong>Write down an expected result.</strong> With five points and multiplier two, the endpoint labels should be 0, 2, 4, 1, 3 in order. With multiplier one, every endpoint should coincide with its start.</li>
+      <li><strong>Test small cases and extremes.</strong> Try the smallest and largest allowed inputs, reset the controls, and reload the page. Check the layout on a narrow screen and use Tab and the arrow keys to try the controls.</li>
+      <li><strong>Report one reproducible problem at a time.</strong> Give the AI the input, what you did, what you expected, what happened, and the first relevant console error. Ask for a focused fix and rerun the known examples.</li>
+      <li><strong>Save working checkpoints.</strong> Review the changed files, update <code>PROJECT.md</code> with the tests you actually ran, and commit the working state.</li>
+    </ol>
+    <details><summary>If the page is blank or an edit seems missing</summary>
+      <p>Save and reload the correct file. Open the developer console with <kbd>⌘</kbd>+<kbd>Option</kbd>+<kbd>J</kbd> on Mac or <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>J</kbd> on Windows in Chrome. Look for a JavaScript error or a missing file. If your page uses modules or loads local data, serve the project folder over HTTP. With Python installed, run <code>python3 -m http.server 8000</code> on Mac or <code>py -m http.server 8000</code> on Windows from that folder, then visit <code>http://localhost:8000/</code>.</p>
+    </details>
+    <details><summary>Checks for polyhedral unfoldings</summary>
+      <p>For a convex polyhedron, check that the primal cut tree spans all vertices with <em>V</em> − 1 edges and the dual hinge tree spans all faces with <em>F</em> − 1 edges. The corresponding primal edge sets should partition the edges. Check connectivity as well as counts.</p>
+      <p>During animation, edge lengths and face areas should stay constant, and the two copies of each hinge endpoint should coincide. At the end all faces should be coplanar. Use independent examples with known overlaps and shared boundaries to check that the overlap detector reports positive-area intersections. Record tolerances and try the same input twice to check repeatability.</p>
+    </details>
+  </section>
+  <section id="publish">
+    <h2>Publish with GitHub Pages</h2>
+    <p>For the free workflow, use a public repository for your static files. Everything you upload may be visible, including <code>PROJECT.md</code>, so check for credentials and private data before publishing.</p>
+    <div class="grid platforms">
+      <article>
+        <h3>Upload in your browser</h3>
+        <ol><li>Create a public repository on GitHub. Initialize it with a README so the default branch exists.</li><li>Choose <strong>Add file → Upload files</strong> and add <code>index.html</code> and any required assets. Keep their relative folder structure.</li><li>Commit the upload to the publishing branch.</li></ol>
+        <p><a href="https://docs.github.com/en/repositories/working-with-files/managing-files/adding-a-file-to-a-repository">GitHub file upload instructions</a></p>
+      </article>
+      <article>
+        <h3>Commit with GitHub Desktop</h3>
+        <ol><li>For a new project, choose <strong>File → New repository</strong>, then put your project files in that repository folder. For an existing GitHub repository, choose <strong>File → Clone repository</strong>.</li><li>In <strong>Changes</strong>, review the diff, write a commit summary, and commit to your branch.</li><li>Use <strong>Publish repository</strong> for a new repository and clear the private checkbox for the free Pages workflow. For a cloned repository, use <strong>Push origin</strong>. Fetch and pull before working on another machine.</li></ol>
+        <p><a href="https://docs.github.com/en/desktop/making-changes-in-a-branch/committing-and-reviewing-changes-to-your-project-in-github-desktop">GitHub Desktop commit guide</a></p>
+      </article>
+    </div>
+    <h3>Enable Pages</h3>
+    <ol>
+      <li>On the repository’s GitHub page, open <strong>Settings → Pages</strong>.</li>
+      <li>Under <strong>Build and deployment</strong>, choose <strong>Deploy from a branch</strong>, select <code>main</code> (or your publishing branch) and <code>/(root)</code>, and save. Put <code>index.html</code> at that root.</li>
+      <li>Check the deployment in <strong>Actions</strong>. Once it succeeds, open the address shown in Pages, usually <code>https://USERNAME.github.io/REPOSITORY/</code>. Test the live page and its controls. Use relative asset paths such as <code>./style.css</code> so the site works under the repository name.</li>
+    </ol>
+    <p><a href="https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site">GitHub Pages publishing guide</a></p>
+  </section>
+</main>
+<footer><div class="wrap"><a href="https://github.com/johncbowers/icerm-ai-math-viz">Workshop source on GitHub</a><a href="output/pdf/workshop-flyer.pdf">Printable flyer (PDF)</a></div></footer>
+</body>
+</html>
