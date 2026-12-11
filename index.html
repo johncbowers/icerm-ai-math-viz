@@ -86,6 +86,22 @@
   <section id="prompts">
     <h2>Visualization starter prompts</h2>
     <p>Choose a prompt, adapt it to your audience, and append the <a href="#project-context">project context prompt</a>. Build the smallest version that lets you test the underlying mathematics.</p>
+    <h3 id="visualization-tools">Visualization tools you can mention in a prompt</h3>
+    <p>Describe what users should be able to change and what they should see in response. If you’re unsure which tool fits, ask the AI to suggest one.</p>
+    <ul class="visualization-tools">
+      <li><strong><a href="https://threejs.org/">Three.js</a></strong> for rotatable polyhedra, unfolding animations, and other interactive 3D scenes.</li>
+      <li><strong><a href="https://d3js.org/">D3.js</a></strong> for custom data visualizations, network layouts, and Voronoi diagrams.</li>
+      <li><strong><a href="https://jsxgraph.org/">JSXGraph</a></strong> for interactive geometry constructions with draggable points.</li>
+      <li><strong><a href="https://plotly.com/javascript/">Plotly.js</a></strong> for scientific plots, contours, and 3D surfaces.</li>
+      <li><strong><a href="https://p5js.org/">p5.js</a></strong> for generative patterns and animated sketches.</li>
+      <li><strong><a href="https://developer.mozilla.org/en-US/docs/Web/SVG">SVG</a></strong> for scalable 2D diagrams and <strong><a href="https://developer.mozilla.org/en-US/docs/Web/API/Canvas_API">Canvas</a></strong> for custom drawing and animation. Both are built into the browser.</li>
+      <li><strong><a href="https://katex.org/">KaTeX</a></strong> for typesetting LaTeX equations alongside a visualization.</li>
+    </ul>
+    <details class="prompt"><summary>Ask the AI to suggest a library</summary>
+      <pre tabindex="0">Build a small interactive webpage that lets users [change an input] and see [the mathematical result]. Suggest a browser library if it would simplify the implementation, and briefly explain your choice. Keep the first version runnable on GitHub Pages without a build step. Include one example I can check by hand.</pre>
+      <button hidden type="button" class="copy">Copy prompt</button><span class="copy-status" role="status"></span>
+    </details>
+    <h3>Project ideas</h3>
     <details class="prompt"><summary>Modular multiplication</summary>
       <pre tabindex="0">Build a single-page explorer that places n points, labeled from 0 to n−1, around a circle and joins i to k·i mod n. Add integer sliders for n and k, and show the mapping for small n. Check n = 5, k = 2 against the endpoints 0, 2, 4, 1, 3. Start without animation.</pre>
       <button hidden type="button" class="copy">Copy prompt</button><span class="copy-status" role="status"></span>
